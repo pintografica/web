@@ -35,3 +35,7 @@ function pedirVariablesEcuacionGrado2() {
 export function iniciar() {
     pedirVariablesEcuacionGrado2();
 }
+
+document.querySelector("#rango-b").parentElement;
+
+textContent;
