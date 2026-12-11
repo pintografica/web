@@ -414,3 +414,14 @@ ul.enlaces-pdf {
         font-size: 1.3rem;
     }
 }
+
+.portada-cabecera {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 1em;
+    text-align: center;
+    color: #fff;
+    background-color: var(--bg-h2-color-secundario);
+    box-shadow: 10px 5px 5px #00000050;
+}
