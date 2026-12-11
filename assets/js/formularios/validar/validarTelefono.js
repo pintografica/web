@@ -14,7 +14,7 @@
  * en modo estricto, así que no hace falta escribir "use strict".
  */
 
-import { leer, estaVacio, PATRON_TELEFONO } from "./utils.js";
+import { leer, estaVacio, longitudCorrecta, calcularMinimo, calcularMaximo, crearMensajeLongitud, PATRON_TELEFONO } from "./utils.js";
 
 /**
  * Valida un número de teléfono español sin prefijo ni espacios.
@@ -34,11 +34,22 @@ import { leer, estaVacio, PATRON_TELEFONO } from "./utils.js";
  * // campo.value = "512345678"
  * validarTelefono(campo); // "debe tener 9 dígitos y empezar por 6, 7, 8 o 9"
  */
+
 export function validarTelefono(campo) {
     const texto = leer(campo);
+    const minimo = calcularMinimo(campo);
+    const maximo = calcularMaximo(campo);
+
+    if (campo.required && estaVacio(texto)) {
+        return "campo obligatorio";
+    }
 
     if (estaVacio(texto)) {
-        return "campo obligatorio";
+        return ""; // opcional y vacío: no hay nada más que comprobar
+    }
+
+    if (!longitudCorrecta(texto, minimo, maximo)) {
+        return crearMensajeLongitud(minimo, maximo);
     }
 
     if (!PATRON_TELEFONO.test(texto)) {

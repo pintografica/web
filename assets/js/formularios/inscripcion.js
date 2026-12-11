@@ -32,6 +32,7 @@
 import { validarTexto } from "./validar/validarTexto.js";
 import { validarTelefono } from "./validar/validarTelefono.js";
 import { validarCp } from "./validar/validarCp.js";
+import { leer, estaVacio } from "./validar/utils.js";
 
 // ─────────────────────────────────────────────────────────────
 //      --- Constantes y variables del script ---
@@ -211,6 +212,12 @@ function limpiarTodo() {
  */
 function marcarCampo(campo, mensaje) {
     const esCorrecto = mensaje === "";
+    const esOpcionalVacio = !campo.required && estaVacio(leer(campo));
+
+    if (esOpcionalVacio) {
+        campo.removeAttribute("aria-invalid");
+        return;
+    }
 
     campo.setAttribute("aria-invalid", esCorrecto ? "false" : "true");
 }

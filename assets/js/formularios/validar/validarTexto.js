@@ -14,7 +14,7 @@
  * en modo estricto, así que no hace falta escribir "use strict".
  */
 
-import { leer, estaVacio, longitudCorrecta, PATRON_LETRAS } from "./utils.js";
+import { leer, estaVacio, longitudCorrecta, calcularMinimo, calcularMaximo, crearMensajeLongitud, PATRON_CARACTERES_NOMBRE, PATRON_EMPIEZA_POR_LETRA, PATRON_TERMINA_EN_LETRA, PATRON_SEPARADORES_SEGUIDOS, PATRON_LETRA_TRIPLE } from "./utils.js";
 
 /**
  * Valida un texto de tipo nombre o apellidos.
@@ -39,20 +39,36 @@ import { leer, estaVacio, longitudCorrecta, PATRON_LETRAS } from "./utils.js";
  * validarTexto(campo); // "solo puede tener letras, espacios, guiones y apóstrofos"
  */
 export function validarTexto(campo) {
-    const texto = leer(campo);
-    const minimo = campo.minLength > 0 ? campo.minLength : 0;
-    const maximo = campo.maxLength > 0 ? campo.maxLength : Infinity;
+    const texto = leer(campo).normalize("NFC");
+    const minimo = calcularMinimo(campo);
+    const maximo = calcularMaximo(campo);
 
-    if (estaVacio(texto)) {
+    if (campo.required && estaVacio(texto)) {
         return "campo obligatorio";
     }
 
     if (!longitudCorrecta(texto, minimo, maximo)) {
-        return "debe tener entre " + minimo + " y " + maximo + " caracteres";
+        return crearMensajeLongitud(minimo, maximo);
     }
 
-    if (!PATRON_LETRAS.test(texto)) {
-        return "solo puede tener letras, espacios, guiones y apóstrofos";
+    if (!PATRON_CARACTERES_NOMBRE.test(texto)) {
+        return "solo puede tener letras del alfabeto latino, espacios, guiones y apóstrofos";
+    }
+
+    if (!PATRON_EMPIEZA_POR_LETRA.test(texto)) {
+        return "debe empezar por una letra";
+    }
+
+    if (!PATRON_TERMINA_EN_LETRA.test(texto)) {
+        return "debe terminar en una letra";
+    }
+
+    if (PATRON_SEPARADORES_SEGUIDOS.test(texto)) {
+        return "no puede tener dos espacios, guiones o apóstrofos seguidos";
+    }
+
+    if (PATRON_LETRA_TRIPLE.test(texto)) {
+        return "no puede repetir la misma letra tres veces seguidas";
     }
 
     return "";

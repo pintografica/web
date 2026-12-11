@@ -14,7 +14,7 @@
  * en modo estricto, así que no hace falta escribir "use strict".
  */
 
-import { leer, estaVacio, PATRON_CP } from "./utils.js";
+import { leer, estaVacio, longitudCorrecta, calcularMinimo, calcularMaximo, crearMensajeLongitud, PATRON_CP } from "./utils.js";
 
 /**
  * Valida un código postal español.
@@ -35,9 +35,19 @@ import { leer, estaVacio, PATRON_CP } from "./utils.js";
  */
 export function validarCp(campo) {
     const texto = leer(campo);
+    const minimo = calcularMinimo(campo);
+    const maximo = calcularMaximo(campo);
+
+    if (campo.required && estaVacio(texto)) {
+        return "campo obligatorio";
+    }
 
     if (estaVacio(texto)) {
-        return "campo obligatorio";
+        return ""; // opcional y vacío: no hay nada más que comprobar
+    }
+
+    if (!longitudCorrecta(texto, minimo, maximo)) {
+        return crearMensajeLongitud(minimo, maximo);
     }
 
     if (!PATRON_CP.test(texto)) {
