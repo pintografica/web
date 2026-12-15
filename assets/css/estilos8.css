@@ -196,7 +196,7 @@ header.portada {
     justify-content: center;
     align-items: center;
 
-    & h2 {
+    /* & h2 {
         position: relative;
         width: 100%;
         margin: 0;
@@ -209,7 +209,7 @@ header.portada {
         &:hover {
             background-color: var(--bg-h2-color-secundario);
         }
-    }
+    } */
 }
 
 header.portada {
@@ -422,6 +422,10 @@ ul.enlaces-pdf {
     padding: 1em;
     text-align: center;
     color: #fff;
-    background-color: var(--bg-h2-color-secundario);
-    box-shadow: 10px 5px 5px #00000050;
+    background-color: var(--color-logo-acento);
+    border-radius: 10px;
+
+    & span {
+        color: #fff;
+    }
 }
