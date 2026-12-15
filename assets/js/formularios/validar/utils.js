@@ -313,6 +313,11 @@ export function separarDni(texto) {
     const dni = PATRON_DNI.exec(texto.toUpperCase());
     const nie = PATRON_NIE.exec(texto.toUpperCase());
 
+    console.log("DNI:\n");
+    console.log(dni);
+    console.log("NIE:\n");
+    console.log(nie);
+
     if (dni !== null) {
         return { numero: Number(dni[1]), letra: dni[2] };
     }
