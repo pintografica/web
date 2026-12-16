@@ -43,6 +43,8 @@ import { validarCp } from "./validar/validarCp.js";
 import { validarEmail } from "./validar/validarEmail.js";
 import { validarIgual } from "./validar/validarIgual.js";
 import { validarPassword } from "./validar/validarPassword.js";
+import { validarModalidad } from "./validar/validarModalidad.js";
+import { validarCasillas } from "./validar/validarCasillas.js";
 import { leer, estaVacio } from "./validar/utils.js";
 
 // ─────────────────────────────────────────────────────────────
@@ -68,6 +70,8 @@ const VALIDACIONES = [
     { clase: ".validar-email", validar: validarEmail }, // #email, #email2
     { clase: ".validar-igual", validar: validarIgual }, // #email2, #password2
     { clase: ".validar-password", validar: validarPassword }, // #password, #password2
+    { clase: ".validar-modalidad", validar: validarModalidad }, // #modalidad
+    { clase: ".validar-casillas", validar: validarCasillas }, // #intereses
 ];
 
 /**
@@ -436,11 +440,38 @@ function revalidarDependientes(campo) {
 }
 
 /**
+ * Se ejecuta cuando cambia cualquier campo del formulario (change).
+ * Si lo que ha cambiado es el nivel, vuelve a validar #modalidad:
+ * - con nivel Avanzado y Teleformación elegida, pasa a rojo;
+ * - si estaba en rojo porque faltaba el nivel, pasa a verde.
+ * Solo se revalida si #modalidad ya tiene color, es decir, si el usuario
+ * ya pasó por ella; si no, se validará al salir de ella o al enviar.
+ *
+ * @param {HTMLFormElement} formulario - Formulario de inscripción.
+ * @param {Event} evento - Evento change; evento.target es el campo que ha cambiado.
+ * @returns {void}
+ */
+function comprobarCambioDeNivel(formulario, evento) {
+    const modalidad = formulario.querySelector("#modalidad");
+
+    if (evento.target.name !== "nivel") {
+        return; // no ha cambiado el nivel
+    }
+
+    if (!modalidad.hasAttribute("aria-invalid")) {
+        return; // todavía no se ha pasado por #modalidad
+    }
+
+    comprobarCampo(modalidad);
+}
+
+/**
  * Prepara el script: pone los escuchadores de eventos en el formulario.
  * "focusout" es como blur, pero se propaga: un solo escuchador sirve para todos los campos.
  *
  * @returns {void}
  */
+
 function iniciar() {
     const formulario = document.querySelector("#form-inscripcion");
 
@@ -450,6 +481,10 @@ function iniciar() {
 
     formulario.addEventListener("focusout", (evento) => {
         comprobarCampoAlSalir(evento);
+    });
+
+    formulario.addEventListener("change", (evento) => {
+        comprobarCambioDeNivel(formulario, evento);
     });
 
     formulario.addEventListener("reset", () => {

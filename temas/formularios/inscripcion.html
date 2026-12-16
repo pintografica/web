@@ -209,7 +209,7 @@
                                     </li>
                                 </ul>
                             </fieldset>
-                            <fieldset id="temas" class="validar-casillas">
+                            <fieldset id="temas" class="validar-casillas" aria-describedby="ayuda-temas" data-required>
                                 <legend>¿Qué temas te interesan?</legend>
                                 <ul>
                                     <li>
@@ -236,14 +236,14 @@
                             </fieldset>
                             <fieldset>
                                 <legend>¿En qué modalidad quieres realizar el curso?</legend>
-                                <p class="info">La teleformación requiere nivel intermedio o avanzado.</p>
                                 <label for="modalidad">Modalidad</label>
-                                <select name="modalidad" id="modalidad" class="validar-select validar-modalidad" required>
+                                <select name="modalidad" id="modalidad" class="validar-select validar-modalidad" aria-describedby="ayuda-modalidad" required>
                                     <option value="">-- Seleccione una opción --</option>
-                                    <option value="1" selected>Presencial</option>
+                                    <option value="1">Presencial</option>
                                     <option value="2">Semipresencial</option>
                                     <option value="3">Teleformación</option>
                                 </select>
+                                <p id="ayuda-modalidad" class="info">Elige antes tu nivel de conocimientos. Con nivel avanzado no hay teleformación.</p>
                             </fieldset>
                             <fieldset>
                                 <legend>¿Cómo has conocido el curso?</legend>
