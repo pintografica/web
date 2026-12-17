@@ -161,6 +161,7 @@ nav.principal {
     }
 }
 
+/* ARREGLO DEL MENÚ DESPLEGABLE */
 nav.principal {
     #icon-menu + label {
         color: #fff;
@@ -180,5 +181,53 @@ nav.principal {
         & a {
             color: #fff;
         }
+    }
+}
+
+/* ===== ARREGLO DEL DESPLEGABLE (escritorio) ===== */
+@media (min-width: 40rem) {
+    /* Flechita en los elementos que tienen submenú */
+    nav.principal li > a:has(+ ul)::after {
+        content: " ▾";
+        font-size: 0.8em;
+    }
+
+    /* Panel desplegable con sombra para que se separe de la página */
+    nav.principal > ul > li > ul {
+        box-shadow: 0 6px 16px #0003;
+        border-radius: 0 0 8px 8px;
+    }
+
+    /* Tercer nivel: oculto, y sale al costado al pasar el ratón */
+    nav.principal > ul > li > ul li {
+        position: relative;
+    }
+
+    nav.principal > ul > li > ul li > a:has(+ ul)::after {
+        content: " ▸";
+    }
+
+    nav.principal > ul > li > ul li > ul {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 100%;
+        min-width: 12rem;
+        padding-inline-start: 0;
+        box-shadow: 6px 6px 16px #0003;
+        border-radius: 8px;
+    }
+
+    nav.principal > ul > li > ul li:is(:hover, :focus-within) > ul {
+        display: block;
+    }
+}
+
+/* ===== COLOR DEL MENÚ ===== */
+/* Las opciones del desplegable se resaltan al pasar el ratón */
+@media (min-width: 40rem) {
+    body > nav.principal > ul > li > ul li > a:hover,
+    body > nav.principal > ul > li > ul li > a:focus-visible {
+        background-color: var(--color-a-menu);
     }
 }
