@@ -2,7 +2,18 @@
 
 :root {
     /* Colores del sitio */
-    --color-a: #2b2729;
+    --color-a: #33261f;
+    --color-a--hover: #b3175a;
+    --color-logo-principal: #b3175a;
+    --color-logo-secundario: #66752f;
+    --bg-h2-color-secundario: #66752f;
+
+    --color-texto: #33261f;
+    --color-logo-acento: #b3175a;
+    --bg-footer: #33261f;
+    --color-a-footer: #fff;
+
+    /* --color-a: #2b2729;
     --color-a--hover: #ff00aa80;
     --color-logo-principal: #f55992;
     --color-logo-secundario: #034c3c;
@@ -11,7 +22,7 @@
     --color-texto: #2b2729;
     --color-logo-acento: #f797c7;
     --bg-footer: #2b2729;
-    --color-a-footer: #fff;
+    --color-a-footer: #fff; */
     /* --color-footer-hover: #034c3c; */
 
     /* Tipografía del sitio */

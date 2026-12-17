@@ -6,7 +6,7 @@
     align-items: center;
     gap: 2rem;
     padding: 6rem 10vw 3rem; /* 6rem arriba para que el menú no tape nada */
-    background-color: var(--color-rosa-suave);
+    background-color: #fde3ec;
 }
 
 .intro-texto {
