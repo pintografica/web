@@ -34,130 +34,17 @@
         <link rel="stylesheet" href="../assets/css/footer.css" />
         <link rel="stylesheet" href="../assets/css/estilos8.css" />
 
-        <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+        <!-- UF1306 Tema 2.- Efectos especiales en páginas web -->
 
+        <!-- Hover Effect (Codrips) -->
+        <link rel="stylesheet" href="../../assets/css/efectos/tympanus-js.css" />
+
+        <!-- Atropos -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.css" />
+        <link rel="stylesheet" href="../../assets/css/efectos/atropos.css" />
+        <link rel="stylesheet" href="../../assets/css/efectos/atropos2.css" />
 
-        <script type="module" src="../assets/js/includes.html.js"></script>
-
-        <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/hover-effect@1/dist/hover-effect.umd.js"></script>
-        <script type="module" src="../assets/js/efectosimagenes/efectos.js"></script>
-
-        <style>
-            .my-atropos {
-                /* width: min(100%, 500px); */
-                aspect-ratio: 16 / 9;
-                margin-inline: auto;
-            }
-
-            .my-atropos .fondo {
-                display: block;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-
-            .my-atropos .atropos-shadow {
-                background: #b98fa1be; /* el rosa de tu logo, por ejemplo */
-                filter: blur(50px); /* suaviza el borde, opcional */
-                opacity: 0.8;
-            }
-
-            /* Efecto distorsión */
-            .tympanus-js {
-                & ul {
-                    display: grid;
-                    grid-template-columns: 1fr;
-                    gap: 0;
-                    margin: 0;
-                    padding: 0;
-                    list-style: none;
-                }
-
-                & li {
-                    --fondo: #12161e;
-                    --texto: white;
-
-                    display: grid;
-                    /* minmax(0, 1fr): el contenido no puede ensanchar la celda */
-                    grid-template-columns: minmax(0, 1fr);
-                    place-self: stretch;
-                    box-sizing: border-box;
-                    aspect-ratio: 1;
-                    margin: 0;
-                    background-color: var(--fondo);
-                    color: var(--texto);
-                }
-
-                /* Segunda celda de texto, en claro */
-                & li:nth-child(4n + 3) {
-                    --fondo: #efe9dd;
-                    --texto: #12161e;
-                }
-
-                /* Celdas de texto */
-                & li > span {
-                    padding: 16%;
-                    font-size: 1.5rem;
-                    font-weight: 700;
-                    line-height: 1.25;
-                }
-
-                /* Celdas de imagen: la figura llena la celda y hover-effect mide su tamaño */
-                & .hover-js {
-                    position: relative;
-                    overflow: hidden;
-                    margin: 0;
-
-                    /* El <canvas> lo añade hover-effect */
-                    & canvas {
-                        position: absolute;
-                        inset: 0;
-                    }
-
-                    /* Título encima de la foto, con un velo oscuro para que se lea */
-                    & figcaption {
-                        position: absolute;
-                        inset: 0;
-                        z-index: 1;
-                        box-sizing: border-box;
-                        margin: 0;
-                        padding: 16%;
-                        background-color: rgb(0 0 0 / 0.35);
-                        color: white;
-                        font-size: clamp(2rem, 5vw, 4rem);
-                        font-weight: 700;
-                        line-height: 1;
-                        text-align: left;
-                    }
-                }
-
-                /* Dos columnas: foto | texto / texto | foto */
-                @media (width >= 48rem) {
-                    & ul {
-                        grid-template-columns: repeat(2, minmax(0, 1fr));
-                    }
-                }
-            }
-        </style>
-
-        <script type="module">
-            document.querySelectorAll(".mi-atropos").forEach((el) => {
-                Atropos({ el, activeOffset: 40, rotateTouch: "scroll-y" });
-            });
-        </script>
-
-        <script type="module">
-            import Atropos from "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.mjs";
-
-            Atropos({
-                el: ".my-atropos",
-                activeOffset: 40,
-                rotateTouch: "scroll-y",
-            });
-        </script>
+        
 
         <!-- Título de la pestaña del navegador -->
         <title>Imágenes | MF0951</title>
@@ -189,6 +76,31 @@
                                 <div class="atropos-inner">
                                     <!-- put your custom content here -->
                                     <img src="../assets/svg/logopintografica.svg" alt="fondo" class="fondo" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="atropos">
+                    <h3 class="">Paralaje 3D por capas</h3>
+
+                    <!-- main Atropos container (required), add your custom class here -->
+                    <div class="atropos my-atropos">
+                        <!-- scale container (required) -->
+                        <div class="atropos-scale">
+                            <!-- rotate container (required) -->
+                            <div class="atropos-rotate">
+                                <!-- inner container (required) -->
+                                <div class="atropos-inner">
+                                    <figure class="img-before atropos-0" data-atropos-offset="-5">
+                                        <figcaption data-atropos-offset="15">Winter is Coming</figcaption>
+                                    </figure>
+
+                                    <figure class="img-before atropos-1" data-atropos-offset="6"></figure>
+                                    <figure class="img-before atropos-2" data-atropos-offset="10"></figure>
+                                    <figure class="img-before atropos-3" data-atropos-offset="18"></figure>
+                                    <!-- <p class="titulo" data-atropos-offset="15">Efecto Atropos</p> -->
                                 </div>
                             </div>
                         </div>
@@ -293,29 +205,65 @@
                     </ul>
                 </article>
 
-                <article class="tympanus-js">
-                    <h3>Efecto de desplazamiento al Hover</h3>
-                    <ul>
-                        <li>
-                            <figure class="hover-js distorsion-1">
-                                <figcaption>Figcaption 1</figcaption>
-                            </figure>
-                        </li>
-                        <li>
-                            <span>Esto es un texto</span>
-                        </li>
-                        <li>
-                            <span>Esto es otro texto</span>
-                        </li>
-                        <li>
-                            <figure class="hover-js distorsion-2">
-                                <figcaption>Figcaption 2</figcaption>
-                            </figure>
-                        </li>
-                    </ul>
-                </article>
-            </section>
+                <section class="tympanus-js">
+                    <article class="tympanus-js-item">
+                        <figure class="hover-js distorsion-1">
+                            <figcaption>Libertad</figcaption>
+                        </figure>
+                        <div class="tympanus-js-item-text">
+                            <nav>
+                                <ul>
+                                    <li><a href="#" class="grid__item-link">About</a></li>
+                                    <li><a href="#" class="grid__item-link">Blog</a></li>
+                                    <li><a href="#" class="grid__item-link">Membership</a></li>
+                                </ul>
+                            </nav>
+                            <h2>Qualm Inspiration for Everybody</h2>
+                            <p class="grid__item-text">
+                                Muse about, something incredible is waiting to be known, courage of our questions
+                                tesseract hearts of the stars great turbulent clouds the only home.
+                            </p>
+                            <a href="#" class="grid__item-link">Read more</a>
+                        </div>
+                    </article>
+
+                    <article class="tympanus-js-item">
+                        <figure class="hover-js distorsion-2">
+                            <figcaption>Bilbao</figcaption>
+                        </figure>
+                        <div class="tympanus-js-item-text">
+                            <nav>
+                                <ul>
+                                    <li><a href="#" class="grid__item-link">About</a></li>
+                                    <li><a href="#" class="grid__item-link">Blog</a></li>
+                                    <li><a href="#" class="grid__item-link">Membership</a></li>
+                                </ul>
+                            </nav>
+                            <h2>Qualm Inspiration for Everybody</h2>
+                            <p class="grid__item-text">
+                                Muse about, something incredible is waiting to be known, courage of our questions
+                                tesseract hearts of the stars great turbulent clouds the only home.
+                            </p>
+                            <a href="#" class="grid__item-link">Read more</a>
+                        </div>
+                    </article>
+                </section>
+
         </main>
         <footer id="footer"></footer>
+
+        <script type="module" src="../../assets/js/includes.html.js"></script>
+
+        <!-- UF1306 Tema 2.- Efectos especiales en páginas web -->
+
+        <!-- Atropos -->
+        <script type="module" src="../assets/js/efectosimagenes/atropos.js"></script>
+
+        <!-- Hover Effect (Codrips) -->
+        <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/hover-effect@1/dist/hover-effect.umd.js"></script>
+
+        <script type="module" src="../assets/js/efectosimagenes/efectos.js"></script>
     </body>
 </html>
