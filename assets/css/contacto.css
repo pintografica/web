@@ -1,0 +1,52 @@
+@charset "UTF-8";
+
+:root {
+    --mapa-noscript-img: url("../img/mapa.webp");
+}
+
+& .mapa {
+    & iframe,
+    & noscript {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: 30rem;
+
+        figure.mapa-estatico {
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            &::before {
+                background-image: var(--mapa-noscript-img);
+
+                transition: transform 0.2s ease;
+            }
+
+            &:hover::before {
+                transform: scale(1.2);
+            }
+        }
+    }
+
+    & figcaption {
+        margin-top: 0.5em;
+        font-size: 0.9rem;
+    }
+
+    /* Sin JavaScript el mapa de Google no funciona:
+           se oculta y solo queda la imagen del <noscript> */
+    @media (scripting: none) {
+        & iframe {
+            display: none;
+        }
+    }
+}
+
+.mapa-estilo {
+    border-radius: 15px;
+    box-shadow:
+        0 5px 10px #1616169d,
+        0 12px 28px rgba(0, 0, 0, 0.12);
+}

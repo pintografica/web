@@ -36,8 +36,8 @@
         <link rel="stylesheet" href="../assets/css/estilos8.css" />
         <link rel="stylesheet" href="../assets/css/formularios.css" />
         <link rel="stylesheet" href="../assets/css/footer.css" />
+        <link rel="stylesheet" href="../assets/css/contacto.css" />
 
-        <script type="module" src="../assets/js/mario/main.js"></script>
         <!-- Título de la pestaña del navegador -->
         <title>Contacto</title>
     </head>
@@ -70,25 +70,12 @@
                                     <input type="email" name="email" id="email" placeholder="Correo electrónico" required />
                                 </li>
                                 <li>
-                                    <label for="">Teléfono</label>
-                                    <input type="tel" name="tfno" id="tfno" placeholder="Número de teléfono" />
+                                    <label for="asunto">Asunto</label>
+                                    <input type="text" name="asunto" id="asunto" class="validar-asunto" minlength="5" maxlength="25" placeholder="Título del mensaje" required />
                                 </li>
-                                <li>
-                                    <label for="edad">Edad</label>
-                                    <input type="number" name="edad" id="edad" placeholder="Tu edad" />
-                                </li>
-                                <!-- Los de tipo radio tienen que tener el mismo name -->
-                                <li class="radio">
-                                    <input type="radio" name="genero" value="hombre" id="hombre" />
-                                    <label for="hombre">Hombre</label>
-                                </li>
-                                <li class="radio">
-                                    <input type="radio" name="genero" value="mujer" id="mujer" />
-                                    <label for="mujer">Mujer</label>
-                                </li>
-                                <li class="radio">
-                                    <input type="radio" name="genero" value="no-binario" id="no-binario" />
-                                    <label for="no-binario">No binario</label>
+                                <li class="textarea">
+                                    <label for="mensaje">Mensaje</label>
+                                    <textarea placeholder="Escribe tu mensaje aquí" name="mensaje" id="mensaje" cols="30" rows="5" required></textarea>
                                 </li>
                                 <li>
                                     <input type="checkbox" name="acepto" id="acepto" required />
@@ -96,10 +83,6 @@
                                         Acepto el tratamiento de mis datos personales. Más información en
                                         <a href="#">Política de tratamiento de datos personales</a>
                                     </label>
-                                </li>
-                                <li class="textarea">
-                                    <label for="mensaje">Mensaje</label>
-                                    <textarea placeholder="Escribe tu mensaje aquí" name="mensaje" id="mensaje" cols="30" rows="5" required></textarea>
                                 </li>
                             </ul>
                         </fieldset>
@@ -114,6 +97,21 @@
                             </li>
                         </ul>
                     </form>
+                </article>
+
+                <article class="mapa">
+                    <h3>Dónde estamos</h3>
+                    <p>ForEmprego. Rúa Angelo Colocci, 25, 27003 Lugo</p>
+
+                    <!-- Google Maps: Compartir > Insertar un mapa -->
+                    <iframe class="mapa-estilo" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2916.681974550351!2d-7.5702572!3d43.0270807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd31ce58db9d9f7b%3A0xced19d8f9f8b732e!2sForEmprego!5e0!3m2!1ses!2ses!4v1797504668604!5m2!1ses!2ses" title="Mapa de Google con la ubicación de ForEmprego" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                    <!-- Sin JavaScript: imagen estática que enlaza al mapa -->
+                    <noscript>
+                        <a href="https://maps.app.goo.gl/h56DA4MN9ntMHQgg6" class="mapa-estatico" target="_blank" rel="noopener" aria-label="Ver en Google Maps la ubicación de ForEmprego, Rúa Angelo Colocci, 25, Lugo">
+                            <figure class="galeria-before mapa-estatico" mapa-estilo></figure>
+                        </a>
+                    </noscript>
                 </article>
             </section>
         </main>
