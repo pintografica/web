@@ -6,8 +6,8 @@
 
 /* Dibujando: trazo blanco visible, relleno oculto */
 #logo-pintografica svg path {
-    stroke: #66752f;
-    stroke-width: 2;
+    stroke: #000;
+    stroke-width: 3;
     stroke-linejoin: round;
     stroke-opacity: 1;
     fill-opacity: 0;
