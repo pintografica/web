@@ -1,6 +1,4 @@
+# Ignorar configuración de usuario de VS Code
 .vscode/
 dist/
 node_modules/
-
-
-
