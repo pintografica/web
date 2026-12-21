@@ -1,6 +1,6 @@
-/Ejercicio CSS 1
-/Ejercicio CSS 2
-/Ejercicio imagen de fondo
-/Ejercicio imágenes
-/Ejercicio web.dev
-/Ejercicios de modelo de caja
+.vscode/
+dist/
+node_modules/
+
+
+
