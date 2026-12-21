@@ -1,3 +1,8 @@
 # Ignorar configuración de usuario de VS Code
 .vscode/
 dist/
+
+# NodeJs Modules
+node_modules/
+package.json/
+

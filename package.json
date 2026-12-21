@@ -1,0 +1,24 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "Este es un ejercicio del curso de CSS.",
+  "main": "index.js",
+  "scripts": {
+     "webp": "sharp -i \"assets/img/atropos/*\" -o \"assets/img/atropos/{name}.webp\" -f webp -q 85 --effort 6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pintografica/web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/pintografica/web/issues"
+  },
+  "homepage": "https://github.com/pintografica/web#readme",
+  "devDependencies": {
+    "sharp-cli": "^6.1.2"
+  }
+}
