@@ -6,3 +6,5 @@ dist/
 node_modules/
 package.json/
 
+# Imágenes originales no utilizadas en el sitio web
+assets/img/originals/

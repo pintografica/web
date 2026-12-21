@@ -156,4 +156,36 @@
     --galeria-trabajos-5--medium-large: url("../img/index/webencontrucción-medium-large.webp");
     --galeria-trabajos-5--medium: url("../img/index/webencontrucción-medium.webp");
     --galeria-trabajos-5--thumb: url("../img/index/webencontrucción-thumb.webp");
+
+    /* Portadas */
+
+    --portada-contacto-origin: url("../img/portadas/contact-origin.webp");
+    --portada-contacto-large: url("../img/portadas/contact-large.webp");
+    --portada-contacto-medium-large: url("../img/portadas/contact-medium-large.webp");
+    --portada-contacto-medium: url("../img/portadas/contact-medium.webp");
+    --portada-contacto-thumb: url("../img/portadas/contact-thumb.webp");
+
+    --galeria-trabajos-2--origin: url("../img/index/cv-origin.webp");
+    --galeria-trabajos-2--large: url("../img/index/cv-large.webp");
+    --galeria-trabajos-2--medium-large: url("../img/index/cv-medium-large.webp");
+    --galeria-trabajos-2--medium: url("../img/index/cv-medium.webp");
+    --galeria-trabajos-2--thumb: url("../img/index/cv-thumb.webp");
+
+    --galeria-trabajos-3--origin: url("../img/index/audio-video-oring.webp");
+    --galeria-trabajos-3--large: url("../img/index/audio-video-large.webp");
+    --galeria-trabajos-3--medium-large: url("../img/index/audio-video-medium-large.webp");
+    --galeria-trabajos-3--medium: url("../img/index/audio-video-medium.webp");
+    --galeria-trabajos-3--thumb: url("../img/index/audio-video-thumb.webp");
+
+    --galeria-trabajos-4--origin: url("../img/index/portfolio-oring.webp");
+    --galeria-trabajos-4--large: url("../img/index/portfolio-large.webp");
+    --galeria-trabajos-4--medium-large: url("../img/index/portfolio-medium-large.webp");
+    --galeria-trabajos-4--medium: url("../img/index/portfolio-medium.webp");
+    --galeria-trabajos-4--thumb: url("../img/index/portfolio-thumb.webp");
+
+    --galeria-trabajos-5--origin: url("../img/index/webencontrucción-oring.webp");
+    --galeria-trabajos-5--large: url("../img/index/webencontrucción-large.webp");
+    --galeria-trabajos-5--medium-large: url("../img/index/webencontrucción-medium-large.webp");
+    --galeria-trabajos-5--medium: url("../img/index/webencontrucción-medium.webp");
+    --galeria-trabajos-5--thumb: url("../img/index/webencontrucción-thumb.webp");
 }

@@ -4,7 +4,13 @@
   "description": "Este es un ejercicio del curso de CSS.",
   "main": "index.js",
   "scripts": {
-     "webp": "sharp -i \"assets/img/atropos/*\" -o \"assets/img/atropos/{name}.webp\" -f webp -q 85 --effort 6"
+    "webp": "sharp -i \"assets/img/originals*\" -o \"assets/img/portadas/{name}.webp\" -f webp -q 85 --effort 6",
+    "responsive:origin": "sharp -i \"assets/img/originals/*\" -o \"assets/img/portadas/{name}-origin.webp\" -f webp -q 85 --effort 6 resize 1920 --withoutEnlargement",
+    "responsive:large": "sharp -i \"assets/img/originals/*\" -o \"assets/img/portadas/{name}-large.webp\" -f webp -q 85 --effort 6 resize 1200",
+    "responsive:medium-large": "sharp -i \"assets/img/originals/*\" -o \"assets/img/portadas/{name}-medium-large.webp\" -f webp -q 85 --effort 6 resize 900",
+    "responsive:medium": "sharp -i \"assets/img/originals/*\" -o \"assets/img/portadas/{name}-medium.webp\" -f webp -q 85 --effort 6 resize 600",
+    "responsive:thumb": "sharp -i \"assets/img/originals/*\" -o \"assets/img/portadas/{name}-thumb.webp\" -f webp -q 85 --effort 6 resize 300",
+    "responsive": "npm run responsive:origin && npm run responsive:large && npm run responsive:medium-large && npm run responsive:medium && npm run responsive:thumb"
   },
   "repository": {
     "type": "git",

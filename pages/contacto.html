@@ -42,7 +42,7 @@
         <title>Contacto</title>
     </head>
 
-    <body>
+    <body class="contacto">
         <header id="header"></header>
         <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
 
@@ -55,91 +55,87 @@
                 </header>
 
                 <div class="contacto-columnas">
-                <article>
-                    <h3>Formulario de contacto</h3>
+                    <article>
+                        <h3>Formulario de contacto</h3>
 
-                    <form action="enviado.html" method="post" enctype="multipart/form-data" class="form" id="form">
-                        <fieldset>
-                            <legend>Datos personales</legend>
-                            <ul>
+                        <form action="enviado.html" method="post" enctype="multipart/form-data" class="form" id="form">
+                            <fieldset>
+                                <legend>Datos personales</legend>
+                                <ul>
+                                    <li>
+                                        <label for="name">Nombre</label>
+                                        <input type="text" name="name" id="name" placeholder="Nombre o alias" required />
+                                    </li>
+                                    <li>
+                                        <label for="email">E-mail</label>
+                                        <input type="email" name="email" id="email" placeholder="Correo electrónico" required />
+                                    </li>
+                                    <li>
+                                        <label for="asunto">Asunto</label>
+                                        <input type="text" name="asunto" id="asunto" class="validar-asunto" minlength="5" maxlength="25" placeholder="Título del mensaje" required />
+                                    </li>
+                                    <li class="textarea">
+                                        <label for="mensaje">Mensaje</label>
+                                        <textarea placeholder="Escribe tu mensaje aquí" name="mensaje" id="mensaje" cols="30" rows="5" required></textarea>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" name="acepto" id="acepto" required />
+                                        <label for="acepto">
+                                            Acepto el tratamiento de mis datos personales. Más información en
+                                            <a href="#">Política de tratamiento de datos personales</a>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </fieldset>
+                            <p id="errores"></p>
+                            <ul class="enviar">
                                 <li>
-                                    <label for="name">Nombre</label>
-                                    <input type="text" name="name" id="name" placeholder="Nombre o alias" required />
+                                    <input type="submit" value="Enviar" id="enviar" />
+                                    <!-- <button type="submit">Enviar</button> -->
                                 </li>
                                 <li>
-                                    <label for="email">E-mail</label>
-                                    <input type="email" name="email" id="email" placeholder="Correo electrónico" required />
-                                </li>
-                                <li>
-                                    <label for="asunto">Asunto</label>
-                                    <input type="text" name="asunto" id="asunto" class="validar-asunto" minlength="5" maxlength="25" placeholder="Título del mensaje" required />
-                                </li>
-                                <li class="textarea">
-                                    <label for="mensaje">Mensaje</label>
-                                    <textarea placeholder="Escribe tu mensaje aquí" name="mensaje" id="mensaje" cols="30" rows="5" required></textarea>
-                                </li>
-                                <li>
-                                    <input type="checkbox" name="acepto" id="acepto" required />
-                                    <label for="acepto">
-                                        Acepto el tratamiento de mis datos personales. Más información en
-                                        <a href="#">Política de tratamiento de datos personales</a>
-                                    </label>
+                                    <input type="reset" value="Borrar" />
                                 </li>
                             </ul>
-                        </fieldset>
-                        <p id="errores"></p>
-                        <ul class="enviar">
+                        </form>
+                    </article>
+
+                    <article class="otras-formas">
+                        <h3>Otras formas de contactar</h3>
+                        <p>Escríbeme por donde te sea más cómodo; respondo lo antes posible.</p>
+
+                        <ul class="contacto-tarjetas">
                             <li>
-                                <input type="submit" value="Enviar" id="enviar" />
-                                <!-- <button type="submit">Enviar</button> -->
+                                <a href="mailto:tu-correo@ejemplo.com" class="no-border">
+                                    <span class="icono icono-email" aria-hidden="true"></span>
+                                    <strong>Correo</strong>
+                                    <span>tu-correo@ejemplo.com</span>
+                                </a>
                             </li>
                             <li>
-                                <input type="reset" value="Borrar" />
+                                <a href="https://wa.me/34600000000" target="_blank" rel="noopener" class="no-border">
+                                    <span class="icono icono-whatsapp" aria-hidden="true"></span>
+                                    <strong>WhatsApp</strong>
+                                    <span>600 000 000</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:+34600000000" class="no-border">
+                                    <span class="icono icono-telefono" aria-hidden="true"></span>
+                                    <strong>Teléfono</strong>
+                                    <span>600 000 000</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#mapa" class="no-border">
+                                    <span class="icono icono-ubicacion" aria-hidden="true"></span>
+                                    <strong>Dirección</strong>
+                                    <span>Rúa Angelo Colocci, 25, Lugo</span>
+                                </a>
                             </li>
                         </ul>
-                    </form>
-                </article>
-
-                
-                    <article class="otras-formas">
-                    <h3>Otras formas de contactar</h3>
-                    <p>Escríbeme por donde te sea más cómodo; respondo lo antes posible.</p>
-
-                    <ul class="contacto-tarjetas">
-                        <li>
-                            <a href="mailto:tu-correo@ejemplo.com" class="no-border">
-                                <span class="icono icono-email" aria-hidden="true"></span>
-                                <strong>Correo</strong>
-                                <span>tu-correo@ejemplo.com</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://wa.me/34600000000" target="_blank" rel="noopener" class="no-border">
-                                <span class="icono icono-whatsapp" aria-hidden="true"></span>
-                                <strong>WhatsApp</strong>
-                                <span>600 000 000</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="tel:+34600000000" class="no-border">
-                                <span class="icono icono-telefono" aria-hidden="true"></span>
-                                <strong>Teléfono</strong>
-                                <span>600 000 000</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#mapa" class="no-border">
-                                <span class="icono icono-ubicacion" aria-hidden="true"></span>
-                                <strong>Dirección</strong>
-                                <span>Rúa Angelo Colocci, 25, Lugo</span>
-                            </a>
-                        </li>
-                    </ul>
-                </article>
+                    </article>
                 </div>
-               
-                    
-
 
                 <article class="mapa">
                     <h3>Dónde estamos</h3>

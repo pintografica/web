@@ -430,12 +430,11 @@ ul.enlaces-pdf {
     }
 }
 
-
 /* ===== PALETA ROSA SUAVE Y OLIVA ===== */
 body {
     background-color: #fffaf5;
 }
- 
+
 /* Menú y cabecera */
 body > header,
 body > nav.principal,
@@ -443,35 +442,35 @@ body > nav.principal > ul,
 body > nav.principal li > ul {
     background-color: #fffaf5;
 }
- 
+
 body > nav.principal a,
 body > nav.principal #icon-menu + label {
     color: var(--color-texto);
 }
- 
+
 body > nav.principal a:hover {
     color: var(--color-a--hover);
 }
- 
+
 /* Portada rosa suave, con el código muy tenue detrás */
 header.portada {
     background-color: #fde3ec;
 }
- 
+
 header.portada::before {
     filter: grayscale(1) opacity(0.1);
     box-shadow: none;
 }
- 
+
 .portada-cabecera {
     background-color: transparent;
 }
- 
+
 .portada-cabecera h2,
 .portada-cabecera span {
     color: var(--color-texto);
 }
- 
+
 /* Botón */
 .about-button {
     background-color: var(--color-logo-principal);
@@ -480,26 +479,69 @@ header.portada::before {
     color: #fff;
     font-weight: 700;
 }
- 
+
 .about-button:hover {
     background-color: var(--color-logo-secundario);
     border-color: var(--color-logo-secundario);
     color: #fff;
 }
- 
+
 /* Títulos con un detalle oliva */
 h3 {
     border-bottom: 4px solid var(--color-logo-secundario);
 }
- 
+
 h3::first-letter {
     color: inherit;
 }
- 
+
 /* Fondo claro para que el logo del pie se lea */
 body > footer a.pattern figure {
     background-color: #fffaf5;
     border: 12px solid #fffaf5;
     border-radius: 16px;
 }
- 
+
+/* ===== LÍNEAS DE TEXTO MÁS CÓMODAS DE LEER ===== */
+/* ch = ancho aproximado de un carácter: 70ch ≈ 70 letras por línea */
+main article > p {
+    max-width: 70ch;
+}
+
+/* Nueva imagen de portada para la página de contacto. Pendiente para las demás página sy luego pasar a la clase galeria before y esto a la hoja de estilo images.ccs */
+body.contacto {
+    header.portada {
+        &::before {
+            background-image: var(--portada-contacto-thumb);
+        }
+    }
+
+    @media (min-width: 600px) {
+        header.portada {
+            &::before {
+                background-image: var(--portada-contacto-medium);
+            }
+        }
+    }
+    @media (min-width: 900px) {
+        header.portada {
+            &::before {
+                background-image: var(--portada-contacto-medium-large);
+            }
+        }
+    }
+    @media (min-width: 1200px) {
+        header.portada {
+            &::before {
+                background-image: var(--portada-contacto-large);
+            }
+        }
+    }
+    @media (min-width: 1920px) {
+        header.portada {
+            &::before {
+                background-image: var(--portada-contacto-origin);
+            }
+        }
+    }
+}
