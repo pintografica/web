@@ -1,12 +1,12 @@
 #logo-pintografica {
-    width: 1600px;
-    height: 900px;
+    width: 160px;
+    height: 90px;
     cursor: pointer;
 }
 
 /* Dibujando: trazo blanco visible, relleno oculto */
 #logo-pintografica svg path {
-    stroke: #070707;
+    stroke: #66752f;
     stroke-width: 2;
     stroke-linejoin: round;
     stroke-opacity: 1;
