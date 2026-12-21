@@ -38,13 +38,13 @@ const INYECCIONES = [
     {
         si: 'id="logo-pintografica"',
         etiquetas: [
-            { en: "head", clave: "efectos/vivus.css", html: '<link rel="stylesheet" href="{{root}}assets/css/effects/vivus.css" />' },
+            { en: "head", clave: "efectos/vivus.css", html: '<link rel="stylesheet" href="{{root}}assets/css/efectos/vivus.css" />' },
             {
                 en: "head",
                 clave: "vivus.min.js",
                 html: '<!-- vivus: https://github.com/maxwellito/vivus -->\n<script src="https://cdnjs.cloudflare.com/ajax/libs/vivus/0.4.6/vivus.min.js" defer></script>',
             },
-            { en: "body", clave: "efectosimagenes/vivus.js", html: '<script type="module" src="{{root}}assets/js/effects/vivus.js"></script>' },
+            { en: "body", clave: "efectosimagenes/vivus.js", html: '<script type="module" src="{{root}}assets/js/efectosimagenes/vivus.js"></script>' },
         ],
     },
 ];

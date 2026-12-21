@@ -7,7 +7,7 @@ function iniciar(logo) {
     let pendiente = false;
 
     // assets/js/effects/vivus.js → ../../svg/logo.svg = assets/svg/logo.svg
-    const svg = new URL("../svg/logopintografica.svg", import.meta.url).href;
+    const svg = new URL("../../svg/logopintografica.svg", import.meta.url).href;
 
     const vivus = new window.Vivus(logo, {
         file: svg,
